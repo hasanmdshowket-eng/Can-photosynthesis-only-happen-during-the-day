@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photosynthesis — Two Cooking Steps (EN–TH, G4)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--ok:#16a34a;--warn:#f59e0b;--bad:#ef4444}
+    .shadow-soft{box-shadow:0 10px 30px rgba(2,6,23,.08)}
+    .flip{perspective:1000px}
+    .flip .inner{position:relative;transform-style:preserve-3d;transition:transform .6s}
+    .flip.flipped .inner{transform:rotateY(180deg)}
+    .flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:14px}
+    .flip .back{transform:rotateY(180deg)}
+    .correct{outline:3px solid var(--ok); border-radius:14px}
+    .incorrect{outline:3px solid var(--bad); border-radius:14px}
+    @media print{.noprint{display:none !important}}
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-emerald-50 to-green-50 text-slate-800">
+  <div class="max-w-6xl mx-auto p-4 sm:p-8">
+    <!-- Header -->
+    <header class="noprint mb-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight flex items-center gap-2">
+            <span>🌿 Photosynthesis — Two Cooking Steps</span>
+            <span class="text-sm px-2 py-1 rounded-full bg-emerald-100 text-emerald-800">EN–TH · Grade 4</span>
+          </h1>
+          <p class="text-slate-600">Asian Science Olympiad prep (G3–G5) · vivid, interactive study note</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="langMode" class="rounded-xl border px-3 py-2">
+            <option value="both">EN + TH</option>
+            <option value="en">English only</option>
+            <option value="th">ภาษาไทยเท่านั้น</option>
+          </select>
+          <button id="darkToggle" class="rounded-xl px-3 py-2 bg-slate-800 text-white">Dark</button>
+          <button id="btnPrint" class="rounded-xl px-3 py-2 bg-emerald-600 text-white">Print</button>
+          <button id="btnSave" class="rounded-xl px-3 py-2 bg-slate-600 text-white">Save</button>
+          <button id="btnLoad" class="rounded-xl px-3 py-2 bg-slate-600 text-white">Load</button>
+          <button id="btnReset" class="rounded-xl px-3 py-2 bg-rose-600 text-white">Reset</button>
+        </div>
+      </div>
+      <div class="mt-4">
+        <div class="h-3 w-full bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-emerald-500" style="width:0%"></div>
+        </div>
+        <p id="progressText" class="text-xs text-slate-600 mt-1">0/8 interactions</p>
+      </div>
+    </header>
+
+    <!-- Intro Chef Metaphor -->
+    <section class="bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-bold">👩‍🍳👨‍🍳 <span class="lang-en">Plants are amazing chefs!</span> <span class="lang-th">ต้นไม้เป็นเหมือนเชฟที่เก่งมาก ๆ!</span></h2>
+          <p class="mt-2 lang-en">Did you know that plants are like amazing chefs?</p>
+          <p class="lang-th">รู้ไหมว่าต้นไม้เป็นเหมือนเชฟที่เก่งมากๆ เลยนะ?</p>
+        </div>
+        <button class="noprint rounded-xl bg-emerald-600 text-white px-3 py-2" data-say="#chefText">🗣 Read</button>
+      </div>
+      <div id="chefText" class="sr-only">Plants are like amazing chefs. In Thai: ต้นไม้เป็นเหมือนเชฟที่เก่งมาก ๆ</div>
+    </section>
+
+    <!-- Two Steps Overview -->
+    <section class="bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-5">
+      <h2 class="text-2xl font-bold mb-2">🍲 <span class="lang-en">The two cooking steps</span> <span class="lang-th">การทำอาหาร 2 ขั้นตอน</span></h2>
+      <p class="lang-en">Photosynthesis has two main parts, like two steps in a cooking recipe.</p>
+      <p class="lang-th">กระบวนการสังเคราะห์แสงมี 2 ส่วนหลัก ๆ เหมือนกับการทำอาหารที่มี 2 ขั้นตอน</p>
+
+      <div class="grid md:grid-cols-2 gap-4 mt-4">
+        <!-- Step 1 card -->
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="flex items-start justify-between">
+            <h3 class="text-xl font-semibold">1) <span class="lang-en">Catch sunlight (day)</span> <span class="lang-th">รับแสงอาทิตย์ (กลางวัน)</span></h3>
+            <button class="noprint rounded-xl bg-emerald-600 text-white px-3 py-1" data-say="#step1">🗣</button>
+          </div>
+          <p class="mt-1 lang-en">During the day, plants use green leaves to catch sunlight — like charging a battery.</p>
+          <p class="lang-th">ตอนกลางวัน พืชใช้ใบสีเขียวรับแสงอาทิตย์ เหมือนกำลังชาร์จแบตเตอรี่</p>
+          <div id="step1" class="sr-only">Plants catch sunlight during the day like charging a battery.</div>
+        </div>
+        <!-- Step 2 card -->
+        <div class="p-4 rounded-2xl bg-slate-50 border">
+          <div class="flex items-start justify-between">
+            <h3 class="text-xl font-semibold">2) <span class="lang-en">Make the food (day & night)</span> <span class="lang-th">ทำอาหาร (กลางวันและกลางคืน)</span></h3>
+            <button class="noprint rounded-xl bg-emerald-600 text-white px-3 py-1" data-say="#step2">🗣</button>
+          </div>
+          <p class="mt-1 lang-en">Plants use the saved energy to make food. This can happen day or night if energy is stored.</p>
+          <p class="lang-th">พืชใช้พลังงานสำรองจากแสงอาทิตย์มาทำอาหาร เกิดได้ทั้งกลางวันและกลางคืนถ้ามีพลังงานพอ</p>
+          <div id="step2" class="sr-only">Plants use stored energy to make food day or night.</div>
+        </div>
+      </div>
+      <p class="mt-3 lang-en"><b>So</b>, photosynthesis is a teamwork of two steps — not only daytime!</p>
+      <p class="lang-th"><b>ดังนั้น</b> การสังเคราะห์แสงไม่ใช่แค่ตอนกลางวัน แต่เป็นการทำงานเป็นทีม 2 ขั้นตอน</p>
+    </section>
+
+    <!-- Day/Night Simulator -->
+    <section class="bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-5">
+      <h2 class="text-2xl font-bold">🕛 <span class="lang-en">Day–Night Simulator</span> <span class="lang-th">ตัวจำลอง กลางวัน–กลางคืน</span></h2>
+      <p class="text-slate-700 mt-1 lang-en">Move the slider. Step 1 (catch light) works in the day; Step 2 (make food) can run if battery has charge.</p>
+      <p class="text-slate-700 lang-th">เลื่อนสไลเดอร์ ขั้นตอนที่ 1 ทำงานตอนกลางวัน ส่วนขั้นตอนที่ 2 ทำได้ถ้าแบตเตอรี่มีพลังงาน</p>
+      <div class="mt-4 grid md:grid-cols-2 gap-4 items-center">
+        <div>
+          <label class="block">Time of day / เวลา: <input id="timeSlider" type="range" min="0" max="24" value="10" class="w-full"></label>
+          <div class="flex items-center gap-2 mt-2 text-sm"><span id="timeLabel" class="font-semibold">10:00</span><span id="dayState" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Day</span></div>
+          <div class="mt-3">
+            <div class="font-semibold">Battery (stored energy) · แบตเตอรี่พลังงานสำรอง</div>
+            <div class="h-4 bg-slate-200 rounded-full overflow-hidden"><div id="batteryBar" class="h-full bg-emerald-500" style="width:40%"></div></div>
+            <p id="batteryText" class="text-xs text-slate-600 mt-1">40%</p>
+          </div>
+        </div>
+        <div class="grid gap-3">
+          <div class="p-3 rounded-xl border flex items-center justify-between">
+            <div>
+              <div class="font-semibold">Step 1: Catch sunlight</div>
+              <div class="text-sm text-slate-600">ทำงานเฉพาะตอนมีแสง</div>
+            </div>
+            <span id="step1Badge" class="text-xs px-2 py-1 rounded-full bg-rose-100 text-rose-700">OFF</span>
+          </div>
+          <div class="p-3 rounded-xl border flex items-center justify-between">
+            <div>
+              <div class="font-semibold">Step 2: Make food</div>
+              <div class="text-sm text-slate-600">ทำได้เมื่อมีพลังงานสำรอง</div>
+            </div>
+            <span id="step2Badge" class="text-xs px-2 py-1 rounded-full bg-rose-100 text-rose-700">OFF</span>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3 text-sm text-slate-600"><b>Tip:</b> Let the sun charge the battery by setting daytime for a while, then try running at night.</div>
+    </section>
+
+    <!-- Special Plants (CAM) -->
+    <section class="bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-5">
+      <div class="flex items-start justify-between gap-2">
+        <h2 class="text-2xl font-bold">🌵 <span class="lang-en">A little secret about some plants…</span> <span class="lang-th">ความลับเล็ก ๆ ของต้นไม้บางชนิด…</span></h2>
+        <button class="noprint rounded-xl bg-emerald-600 text-white px-3 py-2" data-say="#camText">🗣 Read</button>
+      </div>
+      <p class="mt-1 lang-en">Some plants, like cacti in deserts, are extra clever.</p>
+      <p class="lang-th">ต้นไม้บางชนิด เช่น กระบองเพชรในทะเลทราย ฉลาดมากในการประหยัดน้ำ</p>
+
+      <div id="camText" class="sr-only">In deserts, cacti save water by opening leaf pores at night and closing them in the day.</div>
+
+      <div class="mt-4 grid md:grid-cols-3 gap-3">
+        <div class="p-4 rounded-2xl bg-slate-50 border">
+          <div class="font-semibold">☀️ Day กลางวัน</div>
+          <p class="text-sm mt-1 lang-en">They close tiny leaf pores (stomata) to save water because it’s very hot.</p>
+          <p class="text-sm lang-th">มันจะ <b>ปิดปากใบ</b> เพื่อรักษาน้ำเพราะอากาศร้อนมาก</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border">
+          <div class="font-semibold">🌙 Night กลางคืน</div>
+          <p class="text-sm mt-1 lang-en">When cooler, they open stomata to “breathe in” a special ingredient (CO₂).</p>
+          <p class="text-sm lang-th">เมื่ออากาศเย็นลง จะ <b>เปิดปากใบ</b> เพื่อรับวัตถุดิบพิเศษ (CO₂)</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border">
+          <div class="font-semibold">☀️ Next day วันถัดไป</div>
+          <p class="text-sm mt-1 lang-en">They use sunlight to turn it into yummy food while stomata stay closed.</p>
+          <p class="text-sm lang-th">ใช้แสงอาทิตย์แปรรูปเป็นอาหาร แม้ปากใบยังปิดเพื่อประหยัดน้ำ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leaf Diagram with Stomata toggle -->
+    <section class="bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-5">
+      <h2 class="text-2xl font-bold">🍃 <span class="lang-en">Leaf diagram</span> <span class="lang-th">ภาพใบไม้</span></h2>
+      <div class="mt-3 grid md:grid-cols-2 gap-4 items-center">
+        <svg viewBox="0 0 300 180" class="w-full h-auto">
+          <defs>
+            <linearGradient id="leafGrad" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#a7f3d0"/>
+              <stop offset="100%" stop-color="#34d399"/>
+            </linearGradient>
+          </defs>
+          <path d="M20,90 C80,10 220,20 280,90 C220,160 80,170 20,90 Z" fill="url(#leafGrad)" stroke="#065f46" stroke-width="2"/>
+          <line x1="30" y1="90" x2="270" y2="90" stroke="#065f46" stroke-width="2"/>
+          <g stroke="#065f46" stroke-width="1">
+            <line x1="80" y1="70" x2="130" y2="50"/>
+            <line x1="120" y1="70" x2="170" y2="50"/>
+            <line x1="160" y1="70" x2="210" y2="50"/>
+            <line x1="80" y1="110" x2="130" y2="130"/>
+            <line x1="120" y1="110" x2="170" y2="130"/>
+            <line x1="160" y1="110" x2="210" y2="130"/>
+          </g>
+          <g id="stomataDots" fill="#064e3b">
+            <circle cx="90" cy="80" r="3"/>
+            <circle cx="140" cy="105" r="3"/>
+            <circle cx="200" cy="85" r="3"/>
+          </g>
+          <text x="22" y="28" font-size="12" fill="#065f46">Leaf (ใบ)</text>
+          <text x="180" y="28" font-size="12" fill="#065f46">Chloroplasts</text>
+          <text x="190" y="170" font-size="12" fill="#065f46">Stomata</text>
+        </svg>
+        <div class="space-y-2">
+          <button id="btnStomata" class="rounded-xl px-3 py-2 bg-emerald-600 text-white">Toggle stomata (เปิด/ปิดปากใบ)</button>
+          <p id="stomataState" class="text-sm text-slate-600">Open เปิด</p>
+          <p class="text-sm lang-en">When stomata close, CO₂ intake drops and photosynthesis slows.</p>
+          <p class="text-sm lang-th">เมื่อปากใบปิด การรับคาร์บอนไดออกไซด์ลดลง การสังเคราะห์ช้าลง</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Checks -->
+    <section class="bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-6">
+      <h2 class="text-2xl font-bold">✅ <span class="lang-en">Quick checks</span> <span class="lang-th">เช็คสั้น ๆ</span></h2>
+      <div class="mt-3 grid md:grid-cols-2 gap-3" id="checks">
+        <!-- Q1 -->
+        <div class="p-3 rounded-xl bg-slate-50 border" data-check>
+          <div class="font-semibold lang-en">Q1) Which step needs sunlight right now?</div>
+          <div class="font-semibold lang-th">ข้อ 1) ขั้นตอนไหนต้องใช้แสงทันที?</div>
+          <label class="block mt-1"><input type="radio" name="q1" value="1"> Step 1</label>
+          <label class="block"><input type="radio" name="q1" value="2"> Step 2</label>
+          <button class="mt-2 rounded-xl bg-emerald-600 text-white px-3 py-1" data-checkbtn data-answer="1">Check</button>
+          <div class="text-sm mt-2 hidden" data-expl>Step 1 needs light immediately; Step 2 uses stored energy.</div>
+        </div>
+        <!-- Q2 -->
+        <div class="p-3 rounded-2xl bg-slate-50 border" data-check>
+          <div class="font-semibold lang-en">Q2) At night with 60% battery, which step can still run?</div>
+          <div class="font-semibold lang-th">ข้อ 2) ตอนกลางคืนแบต 60% ขั้นตอนไหนยังทำงานได้?</div>
+          <select class="mt-1 rounded-xl border px-3 py-2">
+            <option value="">— choose —</option>
+            <option value="1">Step 1 only</option>
+            <option value="2">Step 2 only</option>
+            <option value="both">Both</option>
+          </select>
+          <button class="mt-2 rounded-xl bg-emerald-600 text-white px-3 py-1" data-checkbtn data-answer="2">Check</button>
+          <div class="text-sm mt-2 hidden" data-expl>Step 2 can run with stored energy even at night.</div>
+        </div>
+        <!-- Q3 -->
+        <div class="p-3 rounded-2xl bg-slate-50 border" data-check>
+          <div class="font-semibold lang-en">Q3) Cactus stomata are open when?</div>
+          <div class="font-semibold lang-th">ข้อ 3) ปากใบของกระบองเพชรเปิดเวลาใด?</div>
+          <label class="block mt-1"><input type="radio" name="q3" value="Day"> Day</label>
+          <label class="block"><input type="radio" name="q3" value="Night"> Night</label>
+          <button class="mt-2 rounded-xl bg-emerald-600 text-white px-3 py-1" data-checkbtn data-answer="Night">Check</button>
+          <div class="text-sm mt-2 hidden" data-expl>CAM plants open stomata at night to save water.</div>
+        </div>
+        <!-- Q4 -->
+        <div class="p-3 rounded-2xl bg-slate-50 border" data-check>
+          <div class="font-semibold lang-en">Q4) True/False: Photosynthesis only happens in the day.</div>
+          <div class="font-semibold lang-th">ข้อ 4) จริง/เท็จ: การสังเคราะห์แสงเกิดเฉพาะกลางวัน</div>
+          <label class="block mt-1"><input type="radio" name="q4" value="True"> True</label>
+          <label class="block"><input type="radio" name="q4" value="False"> False</label>
+          <button class="mt-2 rounded-xl bg-emerald-600 text-white px-3 py-1" data-checkbtn data-answer="False">Check</button>
+          <div class="text-sm mt-2 hidden" data-expl">It’s a two‑step teamwork; sugar‑making can continue using stored energy.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-slate-500 text-sm noprint">© Photosynthesis — Two Cooking Steps · EN–TH · Built for Grade 4 🌱</footer>
+  </div>
+
+  <script>
+    // ---------- Language toggle ----------
+    const langSel = document.getElementById('langMode');
+    function applyLang(){
+      const mode = langSel.value;
+      document.querySelectorAll('.lang-en').forEach(el=> el.style.display = (mode==='th')? 'none':'');
+      document.querySelectorAll('.lang-th').forEach(el=> el.style.display = (mode==='en')? 'none':'');
+    }
+    langSel.addEventListener('change', applyLang);
+
+    // ---------- Dark mode ----------
+    document.getElementById('darkToggle').addEventListener('click', ()=>{
+      document.documentElement.classList.toggle('dark');
+      document.body.classList.toggle('bg-slate-900');
+      document.body.classList.toggle('text-slate-100');
+    });
+
+    // ---------- Print ----------
+    document.getElementById('btnPrint').addEventListener('click', ()=> window.print());
+
+    // ---------- Save/Load/Reset ----------
+    function gatherState(){
+      const state = {lang: langSel.value, time: document.getElementById('timeSlider').value, battery: battery};
+      // checks
+      state.checks = [];
+      document.querySelectorAll('[data-check]').forEach((box,idx)=>{
+        const inputs = box.querySelectorAll('input, select');
+        state.checks[idx] = Array.from(inputs).map(i=> (i.type==='checkbox')? i.checked : (i.type==='radio'? i.checked && i.value : i.value));
+      });
+      return state;
+    }
+    function applyState(state){
+      if(!state) return;
+      langSel.value = state.lang || 'both';
+      applyLang();
+      document.getElementById('timeSlider').value = state.time || 10; updateSim();
+      battery = typeof state.battery==='number'? state.battery : 40; renderBattery();
+      // checks
+      document.querySelectorAll('[data-check]').forEach((box,idx)=>{
+        const arr = state.checks && state.checks[idx] || [];
+        const inputs = box.querySelectorAll('input, select');
+        inputs.forEach((i,k)=>{
+          if(i.type==='checkbox'){ i.checked = !!arr[k]; }
+          else if(i.type==='radio'){ i.checked = !!arr[k]; }
+          else { i.value = arr[k] || ''; }
+        });
+      });
+      updateProgress();
+    }
+    document.getElementById('btnSave').addEventListener('click', ()=>{
+      localStorage.setItem('ps_cook_steps_v1', JSON.stringify(gatherState()));
+      alert('Saved! บันทึกแล้ว');
+    });
+    document.getElementById('btnLoad').addEventListener('click', ()=>{
+      const raw = localStorage.getItem('ps_cook_steps_v1');
+      if(!raw) return alert('No save found.');
+      applyState(JSON.parse(raw));
+      alert('Loaded. โหลดข้อมูลแล้ว');
+    });
+    document.getElementById('btnReset').addEventListener('click', ()=>{ localStorage.removeItem('ps_cook_steps_v1'); location.reload(); });
+
+    // ---------- Speech (TTS) ----------
+    document.querySelectorAll('[data-say]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = btn.getAttribute('data-say');
+        const txt = document.querySelector(id)?.textContent || '';
+        const u = new SpeechSynthesisUtterance(txt);
+        const mode = langSel.value;
+        u.lang = (mode==='th')? 'th-TH' : (mode==='en'? 'en-US':'en-US');
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      });
+    });
+
+    // ---------- Day/Night simulator ----------
+    let battery = 40; // percent
+    const timeSlider = document.getElementById('timeSlider');
+    const timeLabel = document.getElementById('timeLabel');
+    const dayState = document.getElementById('dayState');
+    const step1Badge = document.getElementById('step1Badge');
+    const step2Badge = document.getElementById('step2Badge');
+    const batteryBar = document.getElementById('batteryBar');
+    const batteryText = document.getElementById('batteryText');
+
+    function renderBattery(){
+      batteryBar.style.width = Math.max(0, Math.min(100, battery)) + '%';
+      batteryText.textContent = Math.round(battery) + '%';
+    }
+    function updateSim(){
+      const t = +timeSlider.value; // 0-24
+      timeLabel.textContent = `${String(t).padStart(2,'0')}:00`;
+      const isDay = (t>=6 && t<18);
+      dayState.textContent = isDay? 'Day' : 'Night';
+      dayState.className = 'px-2 py-0.5 rounded-full ' + (isDay? 'bg-emerald-100 text-emerald-800':'bg-slate-200 text-slate-700');
+
+      // Step 1 active only when day
+      if(isDay){
+        step1Badge.textContent = 'ON';
+        step1Badge.className = 'text-xs px-2 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        battery = Math.min(100, battery + 5); // charge
+      } else {
+        step1Badge.textContent = 'OFF';
+        step1Badge.className = 'text-xs px-2 py-1 rounded-full bg-rose-100 text-rose-700';
+      }
+      // Step 2 active if battery > 10
+      if(battery>10){
+        step2Badge.textContent = 'ON';
+        step2Badge.className = 'text-xs px-2 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        battery = Math.max(0, battery - 3); // consume some
+      } else {
+        step2Badge.textContent = 'OFF';
+        step2Badge.className = 'text-xs px-2 py-1 rounded-full bg-rose-100 text-rose-700';
+      }
+      renderBattery();
+      updateProgress();
+    }
+    timeSlider.addEventListener('input', updateSim);
+
+    // ---------- Stomata toggle ----------
+    const stomataBtn = document.getElementById('btnStomata');
+    const stomataDots = document.getElementById('stomataDots');
+    const stomataState = document.getElementById('stomataState');
+    let stomataOpen = true;
+    stomataBtn.addEventListener('click', ()=>{
+      stomataOpen = !stomataOpen;
+      stomataDots.setAttribute('fill', stomataOpen? '#064e3b' : '#94a3b8');
+      stomataState.textContent = stomataOpen? 'Open เปิด' : 'Closed ปิด';
+      updateProgress();
+    });
+
+    // ---------- Quick checks grading ----------
+    const checksWrap = document.getElementById('checks');
+    checksWrap.querySelectorAll('[data-checkbtn]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const box = btn.closest('[data-check]');
+        let correct=false;
+        const expl = box.querySelector('[data-expl]');
+        const answerAttr = btn.getAttribute('data-answer');
+        if(box.querySelector('select')){
+          correct = box.querySelector('select').value === answerAttr;
+        } else {
+          const val = box.querySelector('input[type=radio]:checked')?.value;
+          correct = val === answerAttr;
+        }
+        box.classList.remove('correct','incorrect');
+        box.classList.add(correct? 'correct':'incorrect');
+        if(expl) expl.classList.remove('hidden');
+        updateProgress();
+      });
+    });
+
+    // ---------- Progress ----------
+    function updateProgress(){
+      let done = 0;
+      // interactions considered: language change, simulator move, stomata toggle, 4 quick checks
+      if(langSel.value!=='both') done++;
+      if(+timeSlider.value !== 10) done++;
+      if(stomataOpen === false) done++;
+      document.querySelectorAll('[data-check]').forEach(box=>{
+        if(box.classList.contains('correct') || box.classList.contains('incorrect')) done++;
+      });
+      const total = 8; // 1 lang + 1 sim + 1 stomata + 4 checks + 1 save/load later
+      const pct = Math.round(Math.min(100, (done/8)*100));
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${done}/8 interactions`;
+    }
+
+    // ---------- Init ----------
+    applyLang();
+    renderBattery();
+    updateSim();
+    updateProgress();
+  </script>
+</body>
+</html>
